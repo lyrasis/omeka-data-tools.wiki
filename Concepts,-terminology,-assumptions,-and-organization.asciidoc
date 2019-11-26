@@ -1,0 +1,32 @@
+== wrk_dir
+
+The working directory for the overall project, as defined in `config.yaml`
+
+For the purposes of this documentation, we'll assume the path to this directory is `/migrations/client/omeka`.
+
+== site
+
+You will list one or more Omeka *sites* in `config.yaml`.
+
+This is a top-level `*.omeka.net` site, or a locally hosted equivalent. 
+
+Each site is assumed to be associated with: 
+
+* an OAI-PMH repo (`*.omeka.net/oai-pmh-repository/request` -- to which `?verb=Identify`, etc. can be added)
+* Omeka REST API (GET functions only) (`*.omeka.net/api/resources?pretty_print`)
+
+A directory for each site is created in `wrk_dir`. The site directory name is the part corresponding to `*` in the above examples. 
+
+Each site will become a top-level collection in Islandora.
+
+== collections
+
+A site may or may not contain collections.
+
+Collections can be identified by OAI-PMH `?verb=ListSets` or REST API `api/collections`.
+
+Each Omeka collection is identified by an integer id
+
+Within the site directory, a new directory is made for each collection. The collection directory name is: `coll_{id}`.
+
+Each collection will be a child collection of the site collection in Islandora.
