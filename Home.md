@@ -1,5 +1,3 @@
-= Test
+Tools for getting metadata and objects out of Omeka, for migration into Islandora 7.
 
-Welcome to the omeka-data-tools wiki!
 
-* Blah
